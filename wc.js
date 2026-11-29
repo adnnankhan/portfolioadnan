@@ -14,12 +14,15 @@ var F = function (cls, x, y, rz, inner, tag) { return "<" + (tag || "span") + " 
 var P = [
   { id: "nudge", name: "Nudge", yr: "2026", title: "Coding agents don’t fail, they wait.|I designed the phone remote that answers them.", tags: "AI product · Mobile · Live prototype", href: "https://adnnankhan.github.io/Nudge/", kind: "phone",
     m1: ["img/nudge-high-risk.webp", "Nudge: a high-risk force-push, with Hold to approve"], m2: ["img/nudge-home.webp", "Nudge home: what needs you first"], pins: [],
+    loop: ["img/nudge-question.webp", "img/nudge-tasks.webp", "img/nudge-chat-approval.webp"],
     bg: "<div class=\"mark\">" + I.nudge + "</div>" + F("chip c-hold", 6, 46, -4, I.fp + "Hold to approve") + F("chip c-high", 13, 60, 3, I.tri + "High risk") + F("chip c-low", 5, 74, -2, I.shield + "Low risk") },
   { id: "gitbrief", name: "GitBrief", yr: "2026", title: "Leaders can’t read commit logs.|I designed a weekly brief they can, and tested it with 5 of them.", tags: "AI product · Web · Working prototype", href: "https://adnnankhan.github.io/GitBrief/", kind: "web",
     m1: ["img/card-gitbrief-back.webp", "GitBrief activity page with a commits-over-time chart", 1.279], m2: ["img/card-gitbrief-front.webp", "GitBrief brief in plain language, with numbered proof marks", 1.513], pins: [],
+    loop: ["img/gitbrief-edit-brief.webp", "img/gitbrief-friday-email.webp", "img/gitbrief-archive.webp"],
     bg: "<div class=\"word\">GitBrief</div>" + F("chip s-ship", 6, 46, -3, "<i></i>shipped") + F("chip s-rev", 12, 58, 2, "<i></i>in review") + F("chip s-none", 5, 70, -2, "<i></i>no activity") + F("inf", 10, 83, 0, "inferred") },
-  { id: "replix", name: "Replix", yr: "2026", title: "Every demo tool I checked starts from a screen recording.|I designed one that starts from your code.", tags: "AI product · Desktop · In development", href: "https://adnnankhan.github.io/Replix/", kind: "app",
+  { id: "replix", name: "Replix", yr: "2026", title: "Every demo tool I checked starts from a screen recording.|I designed one that starts from your code.", tags: "Co-founder · AI product · Live", href: "https://adnnankhan.github.io/Replix/", kind: "app",
     m1: ["img/replix-1-reading-code.webp", "Replix reading a codebase: the screens, features and flows it found", 2.218], m2: ["img/replix-2-storyboard.webp", "Replix storyboard: chat, video plan, scene timeline", 2.21], pins: [],
+    clip: "img/replix-clip-storyboard.webm",
     bg: "<div class=\"logo\">" + I.replix + "</div>" + "", fg: F("scene sc2 fg", 1.5, 44, -4, "", "div") + F("scene sc3 fg", 3.5, 70, 3, "", "div") },
   { id: "fitbite", name: "FitBite", yr: "2025", title: "Most people don’t fail their diets. Their systems do.|So I designed one for the moment intention breaks.", tags: "Health · Mobile · Concept", href: "https://www.figma.com/deck/PD4XyMT1EzsWULsxSRiOuc", kind: "phone",
     m1: ["img/card-fitbite-back.webp", "FitBite plan-ready screen"], m2: ["img/card-fitbite-front.webp", "FitBite home screen"], pins: [],
@@ -50,6 +53,9 @@ function pins(p, w) { return p.pins.filter(function (q) { return q[1] === w; }).
 function mock(p, w, cls) {
   if (p.kind === 'concept') return w === 'm1' ? p.stage : '';
   var s = p[w], img = '<img src="' + s[0] + '" alt="' + esc(s[1]) + '" decoding="async">' + pins(p, w);
+  // the front screen's moving final screens: loaded the first time its card comes into focus (see play)
+  if (w === 'm2' && p.clip) img += '<video class="lp" data-src="' + p.clip + '" muted loop playsinline preload="none" aria-hidden="true"></video>';
+  else if (w === 'm2' && p.loop) img += p.loop.map(function (u) { return '<img class="lp" data-src="' + u + '" alt="" decoding="async">'; }).join('');
   if (p.kind === 'phone') return '<div class="mk ' + cls + ' ' + w + ' phone"><div class="scr">' + img + '</div></div>';
   return '<div class="mk ' + cls + ' ' + w + ' win' + (p.kind === 'app' ? ' dark app' : p.dark ? ' dark' : '') + '"><div class="chrome"><i></i><i></i><i></i><u></u></div><div class="scr" style="--ar:' + s[2] + '">' + img + '</div></div>';
 }
@@ -60,4 +66,17 @@ function cardHTML(p) {
     '<header class="hd"><span class="nm">' + p.name + '</span><span class="yr">' + p.yr + '</span><span class="tg">' + p.tags + '</span><span class="ar" aria-hidden="true">↗</span></header>' +
     '<h3 class="ti"><span class="in">' + p.title.split("|")[0] + '</span> <span class="do">' + p.title.split("|")[1] + '</span></h3><div class="stage">' + mock(p, 'm1', 'b') + mock(p, 'm2', 'f') + (p.fg || '') + '</div></article>';
 }
-window.WC = { P: P, cardHTML: cardHTML };
+// the card in focus shows its final screens moving: the front screen fades through its real screens (or plays its clip);
+// any other card, or reduced motion, shows the still screen
+function play(el, on) {
+  var scr = el && el.querySelector('.mk.f .scr'), lps = scr ? scr.querySelectorAll('.lp') : [];
+  if (!lps.length) return;
+  if (scr._t) { clearInterval(scr._t); scr._t = 0; }
+  var v = scr.querySelector('video.lp'), still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!on || still) { [].forEach.call(lps, function (x) { x.classList.remove('on'); }); if (v && !v.paused) v.pause(); return; }
+  [].forEach.call(lps, function (x) { if (x.dataset.src && !x.getAttribute('src')) x.src = x.dataset.src; });
+  if (v) { var p = v.play(); if (p && p.then) p.then(function () { v.classList.add('on'); }, function () {}); else v.classList.add('on'); return; }
+  var k = 0, n = lps.length;
+  scr._t = setInterval(function () { k = (k + 1) % (n + 1); [].forEach.call(lps, function (x, i) { x.classList.toggle('on', i === k - 1); }); }, 2600);
+}
+window.WC = { P: P, cardHTML: cardHTML, play: play };

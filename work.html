@@ -144,7 +144,7 @@ body.night .sf-brand span { color: #8FB0F0; }
   var track = document.getElementById('wk-track'), sl = track.parentNode, nw = null;
   // (the card size is settled before the cards go in, so the page is laid out once)
   function narrow() { var n = innerWidth < 700; if (n !== nw) { nw = n; document.body.classList.toggle('narrow', n); } } narrow(); addEventListener('resize', narrow);
-  var CATS = { all: /./, ai: /AI/, mobile: /Mobile/, web: /Web/, built: /prototype|Shipped|In development/i, concept: /Concept|Experiment/ };
+  var CATS = { all: /./, ai: /AI/, mobile: /Mobile/, web: /Web/, built: /prototype|Shipped|In development|Live/i, concept: /Concept|Experiment/ };
   // (the first two cards' pictures load at once; the rest as you come to them)
   track.innerHTML = WC.P.map(function (p, i) { var h = WC.cardHTML(p); return '<div class="wk-slide" role="group" aria-roledescription="slide" id="p-' + p.id + '">' + (i > 1 ? h.replace(/<img /g, '<img loading="lazy" ') : h) + '</div>'; }).join('');
   var slides = [].slice.call(track.children), cur = 0, shown = slides;
@@ -155,6 +155,7 @@ body.night .sf-brand span { color: #8FB0F0; }
     var p = WC.P[slides.indexOf(shown[i])]; curEl.innerHTML = p.name + '<small>' + p.tags + ' · ' + p.yr + '</small>' + (p.id === 'diney' ? '<span class="wk-note">My first ever case study.</span>' : '');
     nEl.textContent = pad(i + 1); ofEl.textContent = pad(shown.length); bar.style.width = (100 / shown.length) + '%'; bar.style.left = (100 * i / shown.length) + '%';
     prev.disabled = i === 0; next.disabled = i === shown.length - 1;
+    slides.forEach(function (s) { WC.play(s.querySelector('.wc'), s === shown[i]); });   // the card in the middle shows its screens moving
   }
   function left(s) { return s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2; }
   function go(i, now) { i = Math.max(0, Math.min(shown.length - 1, i)); track.scrollTo({ left: left(shown[i]), behavior: now || REDUCE ? 'auto' : 'smooth' }); mark(i); }

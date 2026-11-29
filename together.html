@@ -101,28 +101,14 @@ body.night .paper { --paper: #E6E1D5; --mut: #575E70; }
   .pd .spacer { order: 2; flex: 1; min-height: 24px; } .pd .pub { order: 3; margin-top: 0; } .pd h3 { order: 4; margin-top: 10px; } .pd a { order: 5; }
 }
 
-/* ---------- About: his name opens into his portrait (one scroll), the facts come out from behind it ---------- */
+/* ---------- About: the canvas (tools/make-canvas-embed.js builds it into cvembed.js; it lives in a shadow root) ---------- */
 .about { position: relative; background: var(--page); color: var(--page-ink); transition: background .5s, color .5s; }
-.about .mstage { perspective: none; }
-.alayers { position: absolute; inset: 0; }
-.ahint { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font: 500 .66rem/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--page-mut); }
-.duo2 { filter: url(#duo2); }
-body.night .about .duo2 { filter: url(#duo2n); }   /* at night the darkest tone is royal blue, so no letter disappears */
-.iw-l, .iw-arch { position: absolute; overflow: hidden; }
-.iw-l { -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
-.iw-l img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; object-fit: cover; object-position: 58% 48%; }
-.iw-arch { background: #0B1430; box-shadow: 0 44px 70px -44px rgba(18, 27, 44, .6), inset 0 0 0 1px rgba(18, 27, 44, .1); }
-body.night .iw-arch { box-shadow: 0 44px 70px -40px rgba(0, 0, 0, .85), inset 0 0 0 1px rgba(169, 200, 247, .14); }
-.iw-arch canvas { display: block; width: 100%; height: 100%; object-fit: cover; }
-.iw-name { position: absolute; left: 0; right: 0; margin: 0; text-align: center; font-family: var(--serif); font-weight: 400; line-height: .95; letter-spacing: -.04em; color: var(--page-ink); pointer-events: none; }
-.iw-name .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: .16em .04em .1em; margin-top: -.16em; }
-.iw-name .w > span { display: inline-block; }
-.iw-chip { position: absolute; padding: 12px 15px 13px; border-radius: 16px; display: grid; gap: 3px; pointer-events: none;
-  background: color-mix(in srgb, var(--page) 86%, transparent); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: 1px solid var(--page-line); box-shadow: 0 20px 44px -26px rgba(18, 27, 44, .4); }
-body.night .iw-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 20px 44px -22px rgba(0, 0, 0, .8); }
-.iw-chip .k { font: 500 .62rem/1.5 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--page-mut); }
-.iw-chip b { font: 400 1.1rem/1.2 var(--serif); letter-spacing: -.01em; }
-.iw-chip .v { font: 400 .8rem/1.4 var(--sans); color: var(--page-mut); }
+.about .afoot { padding-top: clamp(28px, 5vh, 56px); padding-bottom: clamp(28px, 5vh, 56px); }
+.about .ahead { display: grid; justify-items: center; margin: 0 0 clamp(16px, 3vh, 28px); }
+.about .ahead h2 { margin: 0; font: 400 clamp(1.9rem, 3.4vw, 2.7rem)/1 var(--serif); letter-spacing: -.025em; }
+.about .afoot { justify-items: stretch; } .about .ahead { justify-self: center; }
+.cvhost { width: 100%; max-width: 1100px; margin: 0 auto; min-width: 0; min-height: min(760px, 69vw, calc(100vh - 150px)); }
+@media (max-width: 760px) { .about .afoot { padding-left: 0; padding-right: 0; padding-bottom: 8px; } .cvhost { min-height: 100svh; } }
 .afoot { display: grid; justify-items: center; text-align: center; padding: clamp(28px, 5vh, 48px) var(--pad) clamp(80px, 12vh, 140px); }
 .afoot .lead { margin: 0 0 12px; font: 400 clamp(1.8rem, 3.3vw, 2.6rem)/1.08 var(--serif); letter-spacing: -.022em; }
 .afoot .lead i { color: #3A68C8; } body.night .afoot .lead i { color: #A9C8F7; }
@@ -133,7 +119,7 @@ body.night .iw-chip { box-shadow: 0 0 0 1px rgba(255, 255, 255, .04), 0 20px 44p
 .afoot .lead { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 18px; }
 .afoot p.t + p.t { margin-top: 14px; }
 .afoot .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 24px 0 0; }
-.afoot .meta span { padding: 9px 14px; border-radius: 999px; border: 1px solid var(--page-line); font: 500 .66rem/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--page-mut); }
+.afoot .meta span { padding: 9px 14px; border-radius: 16px; text-wrap: balance; border: 1px solid var(--page-line); font: 500 .66rem/1.2 var(--mono); letter-spacing: .07em; text-transform: uppercase; color: var(--page-mut); }
 /* his jobs: a line through time, the current one filled */
 .xp2 { width: min(980px, 100%); margin: clamp(48px, 8vh, 88px) auto 0; }
 .xp2 h3 { margin: 0 0 20px; font: 500 .66rem/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--page-mut); }
@@ -294,29 +280,9 @@ body.night .sf-brand span { color: #8FB0F0; }
   </div></div>
 </section>
 <section class="about" id="about" aria-labelledby="about-h">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-    <filter id="duo2" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
-      <feComponentTransfer><feFuncR type="linear" slope="1.55" intercept="-.24"/><feFuncG type="linear" slope="1.55" intercept="-.24"/><feFuncB type="linear" slope="1.55" intercept="-.24"/></feComponentTransfer>
-      <feComponentTransfer><feFuncR type="table" tableValues=".071 .145 .227 .45"/><feFuncG type="table" tableValues=".106 .263 .408 .62"/><feFuncB type="table" tableValues=".173 .541 .784 .93"/></feComponentTransfer>
-    </filter>
-    <filter id="duo2n" color-interpolation-filters="sRGB">
-      <feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  .2126 .7152 .0722 0 0  0 0 0 1 0"/>
-      <feComponentTransfer><feFuncR type="linear" slope="1.55" intercept="-.24"/><feFuncG type="linear" slope="1.55" intercept="-.24"/><feFuncB type="linear" slope="1.55" intercept="-.24"/></feComponentTransfer>
-      <feComponentTransfer><feFuncR type="table" tableValues=".16 .22 .3 .5 .7"/><feFuncG type="table" tableValues=".27 .36 .48 .66 .82"/><feFuncB type="table" tableValues=".56 .7 .86 .95 .98"/></feComponentTransfer>
-    </filter>
-  </svg>
-  <div class="run" id="arun"><div class="mstage" id="astage">
-    <header class="whead"><h2 id="about-h">About</h2><span><b id="acount">1</b> / 2</span></header>
-    <div class="alayers" id="alayers" role="img" aria-label="Adnan Asif Khan in a leather jacket, sitting by a window at night"></div>
-    <p class="ahint" id="ahint" aria-hidden="true">Scroll to open</p>
-  </div></div>
   <div class="afoot">
-    <p class="lead">Learned by building, <i>not by syllabus.</i></p>
-    <p class="t">I'm Adnan, a product designer from Kishanganj, India. I learned by shipping: a creative agency's website first, now my own AI&nbsp;product.</p>
-    <p class="t">What I care about is the moment between people and AI: what someone types, what they meant, and what it takes to trust the&nbsp;answer.</p>
-    <p class="meta"><span>UX &amp; UI Design certification, 2024</span><span>Figma · FigJam · GitHub · Framer · Claude</span></p>
-    <div class="xp2"><h3>Experience</h3><ol><li><span class="d">2026</span><span class="r">Product Designer</span><span class="o">Case studies of different genres and types.</span></li><li class="past"><span class="d">Jan – Dec 2025</span><span class="r">UI/UX Designer</span><span class="o"><a href="/craftstudioo/">Craftstudioo</a> · creative agency</span></li><li class="past"><span class="d">Jun 2023 – Dec 2024</span><span class="r">Graphic Designer &amp; Social Media Lead</span><span class="o">Al Noor Youth Committee · community organisation</span></li></ol></div>
+    <header class="ahead"><h2 id="about-h">About</h2></header>
+    <div class="cvhost" id="cvhost"></div>
   </div>
 </section>
 <section class="ct contact" id="contact" aria-labelledby="contact-h">
@@ -520,7 +486,7 @@ body.night .sf-brand span { color: #8FB0F0; }
     go(t, now);
   }, { passive: false });
   addEventListener('keydown', function (e) {
-    var el = e.target, tag = el && el.tagName;
+    var el = e.composedPath ? e.composedPath()[0] : e.target, tag = el && el.tagName;
     if (e.altKey || e.ctrlKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(tag) || (el && el.isContentEditable)) return;
     var dir = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[e.key] || (e.key === ' ' ? (e.shiftKey ? -1 : 1) : 0);
     if (!dir) return;
@@ -556,7 +522,7 @@ body.night .sf-brand span { color: #8FB0F0; }
   wnext.addEventListener('click', function () { if (wnext.getAttribute('aria-disabled') !== 'true') card(1); });
   addEventListener('keydown', function (e) {
     if ((e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') || e.altKey || e.ctrlKey || e.metaKey) return;
-    var el = e.target, tag = el && el.tagName;
+    var el = e.composedPath ? e.composedPath()[0] : e.target, tag = el && el.tagName;
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(tag) || (el && (el.isContentEditable || (el.getAttribute && el.getAttribute('role') === 'slider')))) return;
     var r = sec.getBoundingClientRect(); if (r.top > 1 || r.bottom < stage.clientHeight - 1) return;   // only while the cards are on screen
     e.preventDefault(); card(e.key === 'ArrowRight' ? 1 : -1);
@@ -594,10 +560,11 @@ body.night .sf-brand span { color: #8FB0F0; }
       }
     });
     var cur = Math.round(f); if (cur !== on) { on = cur; count.textContent = cur + 1; cards.forEach(function (el, k) { el.inert = k !== cur; });
-      wprev.setAttribute('aria-disabled', cur === 0 ? 'true' : 'false'); wnext.setAttribute('aria-disabled', cur === N - 1 ? 'true' : 'false'); }
+      wprev.setAttribute('aria-disabled', cur === 0 ? 'true' : 'false'); wnext.setAttribute('aria-disabled', cur === N - 1 ? 'true' : 'false');
+      cards.forEach(function (el, k) { WC.play(el, k === cur && running); }); }   // only the card in focus shows its screens moving
   }
   // only animate while the section is on screen (the hero pauses itself the same way)
-  new IntersectionObserver(function (es) { var vis = es[0].isIntersecting; if (vis && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); } else if (!vis) running = false; }).observe(sec);
+  new IntersectionObserver(function (es) { var vis = es[0].isIntersecting; if (vis && !running) { running = true; last = 0; raf = requestAnimationFrame(frame); if (on >= 0) WC.play(cards[on], true); } else if (!vis) { running = false; cards.forEach(function (el) { WC.play(el, false); }); } }).observe(sec);
   frame(0);
 
   // ---------- Writing: his essays on Medium as a book (titles, dates and opening lines word for word from his feed) ----------
@@ -661,126 +628,17 @@ body.night .sf-brand span { color: #8FB0F0; }
   bookFrame(0);
   Stepped(wrun, wstage, M, function () { return g; }, function () { return Math.max(0, scrollY + wrun.getBoundingClientRect().top - wstage.clientHeight); });
 
-  // ---------- About: "Adnan" (the neon photo in the site's blues, through the letters) splits across the middle; in the gap
-  // his arch portrait grows, in full colour with a film grade; his name rises under it; the four facts slide out from behind it
-  // in reading order. One scroll does it (the shared stepper); the words and links follow below. Scrolling back closes it.
-  var arun = document.getElementById('arun'), astage = document.getElementById('astage'), alayers = document.getElementById('alayers'), ahint = document.getElementById('ahint'), acount = document.getElementById('acount'), ahead = astage.querySelector('.whead');
-  arun.style.height = '220vh';
-  function lerp(a, b, t) { return a + (b - a) * t; }
-  function mix(a, b, t) { return { x: lerp(a.x, b.x, t), y: lerp(a.y, b.y, t), w: lerp(a.w, b.w, t), h: lerp(a.h, b.h, t) }; }
-  function place(el, R) { el.style.left = R.x.toFixed(1) + 'px'; el.style.top = R.y.toFixed(1) + 'px'; el.style.width = R.w.toFixed(1) + 'px'; el.style.height = R.h.toFixed(1) + 'px'; }
-  function layer(cls, html) { var d = document.createElement('div'); d.className = cls; d.innerHTML = html || ''; alayers.appendChild(d); return d; }
-  // the word, drawn once in the site's serif, is the window (a mask)
-  function wordMask(text, done) {
-    var c = document.createElement('canvas'), x = c.getContext('2d'), fs = 420, font = '400 ' + fs + 'px Newsreader, Georgia, serif';
-    x.font = font; var m = x.measureText(text), w = Math.ceil(m.width + fs * .1), a = m.actualBoundingBoxAscent || fs * .72, d = m.actualBoundingBoxDescent || fs * .02, h = Math.ceil(a + d + fs * .08);
-    c.width = w; c.height = h; x.font = font; x.fillStyle = '#fff'; x.textBaseline = 'alphabetic'; x.fillText(text, fs * .05, a + fs * .04);
-    // encoded off the main thread where the browser can (toBlob); the halves wait, hidden, until it is ready
-    var M = { url: 'none', ratio: h / w };
-    function set(u) { M.url = u; done(M); }
-    if (c.toBlob) c.toBlob(function (b) { set('url(' + URL.createObjectURL(b) + ')'); }); else setTimeout(function () { set('url(' + c.toDataURL() + ')'); }, 0);
-    return M;
+  // ---------- About: the canvas. Its code (cvembed.js) is fetched once the page has loaded, or as soon as About comes near,
+  // so it never slows the first screen; it then builds itself in its own shadow root.
+  var cvh = document.getElementById('cvhost');
+  if (cvh) {
+    var cvgo = function () { if (cvgo.d) return; cvgo.d = 1; var sc = document.createElement('script'); sc.src = 'cvembed.js'; sc.onload = function () { window.CV && CV.mount(cvh); }; document.head.appendChild(sc); };
+    var cvio = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { cvio.disconnect(); cvgo(); } }, { rootMargin: '150% 0px' }); cvio.observe(cvh);
+    // on a laptop it is also fetched once the page is idle; a phone waits until About comes near (its processor is busy enough)
+    if (!matchMedia('(max-width: 760px)').matches) addEventListener('load', function () { if (window.requestIdleCallback) requestIdleCallback(cvgo, { timeout: 3000 }); else setTimeout(cvgo, 2000); });
   }
-  // the arch photo: the neon photo cropped to him, sharpened, shadows toward navy, highlights a touch warm, a vignette and grain
-  function grade(cv) {
-    var im = new Image(); im.onload = function () {
-      var W = 800, H = 1000, x = cv.getContext('2d', { willReadFrequently: true }); cv.width = W; cv.height = H; x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
-      x.drawImage(im, 95, 245, 360, 450, 0, 0, W, H);
-      var bl = document.createElement('canvas'); bl.width = W; bl.height = H; var bx = bl.getContext('2d', { willReadFrequently: true }); bx.filter = 'blur(1.6px)'; bx.drawImage(cv, 0, 0);
-      var d = x.getImageData(0, 0, W, H), p = d.data, q = bx.getImageData(0, 0, W, H).data, cx = W / 2, cy = H * .42, rr2 = Math.pow(Math.hypot(W, H) * .58, 2);
-      // the curves as lookup tables (shadow pull by lightness, vignette by distance squared) instead of pow/hypot per pixel
-      var SW = new Float32Array(1024), VG = new Float32Array(1024), row = 0;
-      for (var j = 0; j < 1024; j++) { SW[j] = Math.pow(1 - j / 1023, 2.2) * .55; VG[j] = 1 - .3 * Math.pow(Math.sqrt(j / 1023), 2.2); }
-      var idle = window.requestIdleCallback ? function (fn) { requestIdleCallback(fn, { timeout: 600 }); } : function (fn) { setTimeout(function () { fn({ timeRemaining: function () { return 6; }, didTimeout: false }); }, 16); };
-      // row by row in idle time, so it never holds up a frame; the plain crop shows until the graded one replaces it
-      function work(dl) {
-        var extra = dl.didTimeout ? 24 : 0;
-        while (row < H && (dl.timeRemaining() > 2 || extra-- > 0)) {
-          var dy2 = (row - cy) * (row - cy);
-          for (var px = 0, i = row * W * 4; px < W; px++, i += 4) {
-            var R = p[i] + .75 * (p[i] - q[i]), G = p[i + 1] + .75 * (p[i + 1] - q[i + 1]), B = p[i + 2] + .75 * (p[i + 2] - q[i + 2]);
-            var L = (.2126 * R + .7152 * G + .0722 * B) / 255; L = L < 0 ? 0 : L > 1 ? 1 : L;
-            var sw = SW[(L * 1023) | 0], gr = (R + G + B) / 3, hw = L > .55 ? Math.min(1, (L - .55) * 2) * .06 : 0;
-            R = gr + (R - gr) * .86; G = gr + (G - gr) * .86; B = gr + (B - gr) * .86;
-            R = R * (1 - sw) + 18 * sw + 127.5 * hw; G = G * (1 - sw) + 34 * sw + 63.75 * hw; B = B * (1 - sw) + 74 * sw;
-            var e = ((px - cx) * (px - cx) + dy2) / rr2, vg = VG[e >= 1 ? 1023 : (e * 1023) | 0], n = (Math.random() - .5) * 8;
-            p[i] = ((R - 128) * 1.06 + 128) * vg + n; p[i + 1] = ((G - 128) * 1.06 + 128) * vg + n; p[i + 2] = ((B - 128) * 1.06 + 128) * vg + n;
-          }
-          row++;
-        }
-        if (row < H) idle(work); else x.putImageData(d, 0, 0);
-      }
-      idle(work);
-    };
-    im.src = 'img/me-neon.jpg';
-  }
-  var A = null, af = null, alast = 0, aon = -1, akey = '', avis = false;
-  function abuild() {
-    var NEON = '<img class="duo2" src="img/me-neon.jpg" width="545" height="727" alt="" decoding="async">', M = wordMask('Adnan', function (M) { [t, b].forEach(function (l) { l.style.webkitMaskImage = l.style.maskImage = M.url; l.style.visibility = ''; }); akey = ''; });
-    var arch = layer('iw-arch'), cv = document.createElement('canvas'); arch.appendChild(cv); grade(cv);
-    var t = layer('iw-l', NEON), b = layer('iw-l', NEON);
-    [t, b].forEach(function (l) { if (M.url === 'none') l.style.visibility = 'hidden'; else l.style.webkitMaskImage = l.style.maskImage = M.url; l.style.webkitMaskSize = l.style.maskSize = '100% 100%'; });
-    t.style.clipPath = 'inset(0 0 calc(50% - .5px) 0)'; b.style.clipPath = 'inset(calc(50% - .5px) 0 0 0)';   // overlap by a hair: no seam
-    var nm = layer('iw-name', '<span class="w"><span>Adnan</span></span> <span class="w"><span>Asif</span></span> <span class="w"><span>Khan</span></span>');
-    var chips = [
-      '<span class="k">Role</span><b>Product designer</b><span class="v">AI-first products</span>',
-      '<span class="k">Open to</span><b>Remote work</b><span class="v">English · Hindi · Urdu</span>',
-      '<span class="k">Based in</span><b>Kishanganj, India</b><span class="v"><span class="here-now">now</span> there</span>',
-      '<span class="k">Designing since</span><b>2023</b><span class="v">UX &amp; UI certified, 2024</span>'
-    ].map(function (h) { return layer('iw-chip', h); });
-    A = { M: M, arch: arch, t: t, b: b, nm: nm, words: [].slice.call(nm.querySelectorAll('.w > span')), chips: chips };
-    tick(); akey = '';
-  }
-  function aframe(t) {
-    requestAnimationFrame(aframe);
-    if (!A || !avis) { alast = 0; return; }
-    var W = astage.clientWidth, H = astage.clientHeight, r = arun.getBoundingClientRect(), p = clamp(-r.top / Math.max(1, r.height - H), 0, 1);
-    var target = rest(p, 2), dt = alast && t ? clamp((t - alast) / 1000, 0, .05) : 0; alast = t;
-    if (af === null || REDUCE) af = target; else { var cap = SPEED * dt; af += clamp((target - af) * (1 - Math.exp(-dt / TAU)), -cap, cap); if (Math.abs(target - af) < .0005) af = target; }
-    var k2 = W + ',' + H + ',' + af.toFixed(4); if (k2 === akey) return; akey = k2;   // nothing has moved: nothing to draw
-    var u = af, nar = W < 760, stack = nar || H > W * 1.2, top = ahead.offsetTop + ahead.offsetHeight + (nar ? 18 : 24), room = H - top - (nar ? 16 : 32);
-    // the word, as wide as the screen allows, centred in the room under the heading; its halves part
-    var ww = Math.min(W - (nar ? 32 : 96), 1180), w = { x: (W - ww) / 2, y: 0, w: ww, h: ww * A.M.ratio }; w.y = top + (room - w.h) / 2 - 12;
-    var d = sm(.04, .55, u) * H * .6, o = 1 - sm(.25, .55, u);
-    place(A.t, w); place(A.b, w);
-    A.t.style.transform = 'translateY(' + (-d).toFixed(1) + 'px)'; A.b.style.transform = 'translateY(' + d.toFixed(1) + 'px)'; A.t.style.opacity = A.b.style.opacity = o.toFixed(3);
-    // where it ends: the arch, his name under it, the four facts beside it (in a grid under the name on narrow screens)
-    var ch = A.chips[0].offsetHeight || 86, Ar, fs, ny, C, cw;
-    if (!stack && W >= 900) {
-      fs = clamp(W * .058, 40, 84); var ah = Math.min(500, room - fs * 1.02 - 30), aw = ah / 1.25;
-      Ar = { x: (W - aw) / 2, y: top + 2, w: aw, h: ah }; ny = Ar.y + ah + 20; cw = clamp(W * .16, 180, 220);
-      var lx = Ar.x - 26 - cw, rx = Ar.x + aw + 26;
-      C = [{ x: lx, y: Ar.y + aw * .14 }, { x: rx, y: Ar.y + aw * .26 }, { x: lx, y: Ar.y + aw * .66 }, { x: rx, y: Ar.y + aw * .78 }];
-    } else {
-      fs = clamp(W * .1, 30, 56); var gh = ch * 2 + 10, ah2 = clamp(room - fs * 1.02 - 30 - gh - 12, 140, 520), aw2 = Math.min(ah2 / 1.25, W * .7); ah2 = aw2 * 1.25;
-      Ar = { x: (W - aw2) / 2, y: top, w: aw2, h: ah2 }; ny = Ar.y + ah2 + 16; cw = Math.min(260, (W - 50) / 2);
-      var gx = (W - cw * 2 - 10) / 2, gy = ny + fs * 1.02 + 14;
-      C = [{ x: gx, y: gy }, { x: gx + cw + 10, y: gy }, { x: gx, y: gy + ch + 10 }, { x: gx + cw + 10, y: gy + ch + 10 }];
-    }
-    // the arch grows from a sliver across the middle of the word into its shape
-    var m = sm(.1, .62, u), R = mix({ x: w.x, y: w.y + w.h / 2, w: w.w, h: 0 }, Ar, m), rr = (sm(.2, .62, u) * R.w / 2).toFixed(1);
-    place(A.arch, R); A.arch.style.opacity = sm(.06, .2, u).toFixed(3); A.arch.style.borderRadius = rr + 'px ' + rr + 'px 22px 22px';
-    // his name rises under it, word by word
-    A.nm.style.top = ny.toFixed(1) + 'px'; A.nm.style.fontSize = fs.toFixed(1) + 'px';
-    A.words.forEach(function (sp, i) { var k = sm(.52 + i * .05, .78 + i * .05, u); sp.style.transform = 'translateY(' + ((1 - k) * 135).toFixed(1) + '%)'; sp.style.opacity = k > 0 ? 1 : 0; });
-    // the facts slide out from behind the arch, in reading order
-    var acx = Ar.x + Ar.w / 2, acy = Ar.y + Ar.h * .5;
-    A.chips.forEach(function (c, i) {
-      var k = sm(.6 + i * .06, .88 + i * .03, u), q = C[i], dx = (acx - (q.x + cw / 2)) * (1 - k), dy = (acy - (q.y + ch / 2)) * (1 - k);
-      c.style.left = q.x.toFixed(1) + 'px'; c.style.top = q.y.toFixed(1) + 'px'; c.style.width = cw.toFixed(1) + 'px';
-      c.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + (.35 + .65 * k).toFixed(3) + ')'; c.style.opacity = k.toFixed(3);
-    });
-    ahint.style.top = (w.y + w.h + 18) + 'px'; ahint.style.opacity = (1 - sm(0, .2, u)).toFixed(3);
-    var cur = Math.round(af); if (cur !== aon) { aon = cur; acount.textContent = cur + 1; }
-  }
-  // built once it is within two screens: the photo grade and the word mask are real work, and not needed at load
-  new IntersectionObserver(function (es, io) { if (!es[0].isIntersecting) return; io.disconnect(); (document.fonts && document.fonts.load ? document.fonts.load('400 100px Newsreader') : Promise.resolve()).then(abuild, abuild); }, { rootMargin: '200% 0px' }).observe(arun);
-  new IntersectionObserver(function (es) { avis = es[0].isIntersecting; akey = ''; }).observe(arun);
-  addEventListener('resize', function () { akey = ''; });
-  requestAnimationFrame(aframe);
-  Stepped(arun, astage, 2, function () { return af === null ? 0 : af; }, function () { return Math.max(0, scrollY + arun.getBoundingClientRect().top - astage.clientHeight); });
-  // the story and Contact: one step from the story (with his jobs) to Contact, and one back. A story taller than the screen
-  // shows the rest of itself first. (Up from the story's top is About's last step, handled above.)
+  // About (the canvas) and Contact: one step from About to Contact, and one back. A story taller than the screen
+  // shows the rest of itself first. (Up from the story's top is Writing's last page, handled above.)
   var story = document.querySelector('.afoot'), ctc = document.getElementById('contact');
   if (story && ctc) steppers.push({ f: function () { return 0; }, step: function (dir) {
     var H = innerHeight, r = story.getBoundingClientRect(), c = ctc.getBoundingClientRect().top;

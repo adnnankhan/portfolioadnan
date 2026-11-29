@@ -184,3 +184,8 @@ body.night .wc.nudge { --bg: linear-gradient(160deg, #E6E6EA 0%, #CFCFD6 100%); 
   .nudge .mark { width: 80%; bottom: -24%; } .gitbrief .word { font-size: 30cqi; } .replix .logo { width: 70%; }
 }
 body.narrow .wc { aspect-ratio: auto; height: 560px; min-height: 0; }
+
+/* the card in focus: its front screen moves through its real final screens (or plays a real clip), fading between them */
+.scr .lp { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .7s var(--ease); pointer-events: none; }
+.scr .lp.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .scr .lp { display: none; } }
