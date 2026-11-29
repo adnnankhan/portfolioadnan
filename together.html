@@ -104,7 +104,7 @@ body.night .paper { --paper: #E6E1D5; --mut: #575E70; }
 /* ---------- About: the canvas (tools/make-canvas-embed.js builds it into cvembed.js; it lives in a shadow root) ---------- */
 .about { position: relative; background: var(--page); color: var(--page-ink); transition: background .5s, color .5s; }
 .about .afoot { padding-top: clamp(28px, 5vh, 56px); padding-bottom: clamp(28px, 5vh, 56px); }
-.about .ahead { display: grid; justify-items: center; margin: 0 0 clamp(16px, 3vh, 28px); }
+.about .ahead { position: relative; z-index: 3; display: grid; justify-items: center; margin: 0 0 clamp(16px, 3vh, 28px); }
 .about .ahead h2 { margin: 0; font: 400 clamp(1.9rem, 3.4vw, 2.7rem)/1 var(--serif); letter-spacing: -.025em; }
 .about .afoot { justify-items: stretch; } .about .ahead { justify-self: center; }
 .cvhost { width: 100%; max-width: 1100px; margin: 0 auto; min-width: 0; min-height: min(760px, 69vw, calc(100vh - 150px)); }
@@ -253,7 +253,7 @@ body.night .sf-brand span { color: #8FB0F0; }
   <canvas class="fill" aria-hidden="true"></canvas>
   <header class="pl-nav r">
     <a class="pl-brand" href="/" aria-label="adnan.world home">adnan<span>.world</span></a>
-    <nav class="pl-links" id="site-menu" aria-label="Main"><a href="work.html">Work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a><a class="m-only" href="/resume/adnan-asif-khan-product-designer-resume.pdf">Resume</a></nav>
+    <nav class="pl-links" id="site-menu" aria-label="Main"><a href="work.html">Work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a><a class="m-only" href="/resume/adnan-asif-khan-product-designer-resume.pdf">Resume</a></nav>
     <div class="pl-meta"><button type="button" class="pl-dn" data-dn aria-pressed="false" aria-label="Switch to night"><span class="dn-knob" aria-hidden="true"></span><svg class="dn-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg><svg class="dn-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg></button><span class="pl-status"><i class="dot" aria-hidden="true"></i>Open to roles</span><a class="pl-pill" href="/resume/adnan-asif-khan-product-designer-resume.pdf">Resume <span aria-hidden="true">↗</span></a><button type="button" class="pl-menu" aria-expanded="false" aria-controls="site-menu">Menu</button></div>
   </header>
   <main class="pl-main" id="main" tabindex="-1">
@@ -272,18 +272,18 @@ body.night .sf-brand span { color: #8FB0F0; }
     <div class="wfoot"><button class="wnav" type="button" id="wprev" aria-label="Previous project" aria-controls="world" aria-disabled="true">←</button><a class="all" href="work.html">See all work <span aria-hidden="true">→</span></a><button class="wnav" type="button" id="wnext" aria-label="Next project" aria-controls="world">→</button></div>
   </div></div>
 </section>
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="afoot">
+    <header class="ahead"><h2 id="about-h">About</h2></header>
+    <div class="cvhost" id="cvhost"></div>
+  </div>
+</section>
 <section class="writing" id="writing" aria-labelledby="writing-h">
   <div class="run" id="wrun"><div class="mstage" id="wstage">
     <header class="whead"><h2 id="writing-h">Writing</h2><span><b id="ecount">1</b> / 3</span></header>
     <div class="world" id="wworld"></div>
     <div class="wfoot"><a class="all" href="https://medium.com/@adnanasifkhan24" target="_blank" rel="noopener">All writing on Medium <span aria-hidden="true">↗</span></a></div>
   </div></div>
-</section>
-<section class="about" id="about" aria-labelledby="about-h">
-  <div class="afoot">
-    <header class="ahead"><h2 id="about-h">About</h2></header>
-    <div class="cvhost" id="cvhost"></div>
-  </div>
 </section>
 <section class="ct contact" id="contact" aria-labelledby="contact-h">
   <div class="ct-in">
@@ -410,7 +410,7 @@ body.night .sf-brand span { color: #8FB0F0; }
 <footer class="sfoot">
   <div class="sf-in">
     <div class="sf-id"><a class="sf-brand" href="#top" aria-label="adnan.world, back to the top">adnan<span>.world</span></a><p>Product designer in Kishanganj, India. Open to remote work.</p></div>
-    <nav class="sf-col" aria-label="Footer"><span class="k">Site</span><a href="work.html">All work</a><a href="#writing">Writing</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <nav class="sf-col" aria-label="Footer"><span class="k">Site</span><a href="work.html">All work</a><a href="#about">About</a><a href="#writing">Writing</a><a href="#contact">Contact</a></nav>
     <div class="sf-col"><span class="k">Elsewhere</span><a href="https://www.linkedin.com/in/adnanasifkhan/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.behance.net/adnankhan482" target="_blank" rel="noopener">Behance ↗</a><a href="https://medium.com/@adnanasifkhan24" target="_blank" rel="noopener">Medium ↗</a><a href="https://www.instagram.com/adnanuiux/" target="_blank" rel="noopener">Instagram ↗</a></div>
     <div class="sf-col"><span class="k">Write</span><a href="mailto:adnanasifkhan24@gmail.com">adnanasifkhan24@gmail.com</a><a href="/resume/adnan-asif-khan-product-designer-resume.pdf">Résumé ↗</a></div>
   </div>
@@ -637,18 +637,18 @@ body.night .sf-brand span { color: #8FB0F0; }
     // on a laptop it is also fetched once the page is idle; a phone waits until About comes near (its processor is busy enough)
     if (!matchMedia('(max-width: 760px)').matches) addEventListener('load', function () { if (window.requestIdleCallback) requestIdleCallback(cvgo, { timeout: 3000 }); else setTimeout(cvgo, 2000); });
   }
-  // About (the canvas) and Contact: one step from About to Contact, and one back. A story taller than the screen
-  // shows the rest of itself first. (Up from the story's top is Writing's last page, handled above.)
-  var story = document.querySelector('.afoot'), ctc = document.getElementById('contact');
+  // About (the canvas) and what follows it (Writing): one step from About on, and one back. A story taller than the screen
+  // shows the rest of itself first. (Up from the story's top is the last work card, handled above.)
+  var story = document.querySelector('.afoot'), ctc = document.getElementById('about').nextElementSibling;
   if (story && ctc) steppers.push({ f: function () { return 0; }, step: function (dir) {
     var H = innerHeight, r = story.getBoundingClientRect(), c = ctc.getBoundingClientRect().top;
     if (dir > 0) {
       if (r.top > 2 || r.bottom < H * .35) return null;                           // not on the story
       var end = story.lastElementChild.getBoundingClientRect().bottom;             // (its words, not its padding)
       if (end > H - 8) return scrollY + Math.min(end - H + 32, H * .85);             // the rest of a tall story
-      return scrollY + c;                                                            // on to Contact
+      return scrollY + c;                                                            // on to Writing
     }
-    if (Math.abs(c) < 4) return scrollY + (r.height > H ? r.bottom - H : r.top);   // from Contact, back to the story
+    if (Math.abs(c) < 4) return scrollY + (r.height > H ? r.bottom - H : r.top);   // from Writing, back to the story
     if (r.top < -2 && r.bottom > H * .35) return scrollY + Math.max(r.top, -H * .85); // back up through a tall story
     return null;
   } });
@@ -657,7 +657,7 @@ body.night .sf-brand span { color: #8FB0F0; }
   function tick() { var p = new Date(Date.now() + 5.5 * 36e5).toISOString().slice(11, 16).split(':'), h = +p[0], v = ((h % 12) || 12) + ':' + p[1] + (h < 12 ? ' AM' : ' PM'); document.querySelectorAll('.here-now').forEach(function (e) { e.textContent = v; }); }
   tick(); setTimeout(function () { tick(); setInterval(tick, 60000); }, 60000 - Date.now() % 60000 + 50);
   // the nav marks the section in the middle of the screen (the Work link leads to the Work page, and stands for the cards here)
-  var NAV = [['work', 'a[href="work.html"]'], ['writing', 'a[href="#writing"]'], ['about', 'a[href="#about"]'], ['contact', 'a[href="#contact"]']].map(function (p) {
+  var NAV = [['work', 'a[href="work.html"]'], ['about', 'a[href="#about"]'], ['writing', 'a[href="#writing"]'], ['contact', 'a[href="#contact"]']].map(function (p) {
     return { sec: document.getElementById(p[0]), a: document.querySelector('#site-menu ' + p[1]) }; }).filter(function (p) { return p.sec && p.a; });
   var navOn = null, navT = 0;
   function navMark() {
